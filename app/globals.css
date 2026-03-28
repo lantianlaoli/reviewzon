@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffcf7;
+  --surface-secondary: #fcf9f3;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f6f4ec;
+  --surface-strong: #eae8de;
+  --text-primary: #383831;
+  --text-secondary: #65655c;
+  --text-tertiary: #818178;
+  --brand-primary: #99462a;
+  --brand-hover: #8a3a1f;
+  --brand-active: #70280e;
+  --border-subtle: rgba(186, 186, 176, 0.16);
+  --border-default: rgba(186, 186, 176, 0.32);
+  --shadow-ambient: 0 12px 40px rgba(56, 56, 49, 0.06);
+  --shadow-panel: 0 20px 50px rgba(56, 56, 49, 0.08);
+  --gradient-brand: linear-gradient(145deg, #99462a 0%, #8a3a1f 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-newsreader);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.font-editorial {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+.paper-shadow {
+  box-shadow: var(--shadow-ambient);
+}
+
+.panel-shadow {
+  box-shadow: var(--shadow-panel);
+}
+
+.brand-gradient {
+  background: var(--gradient-brand);
+}
+
+.dashed-frame {
+  background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='18' ry='18' stroke='rgba(129,129,120,0.48)' stroke-width='2' stroke-dasharray='12%2c 12' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+}
+
+::selection {
+  background: #ffdbd0;
+  color: var(--text-primary);
+}
+
+a,
+button,
+textarea,
+input {
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+button,
+input,
+textarea {
+  outline: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(153, 70, 42, 0.18);
+}
